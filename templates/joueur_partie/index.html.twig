@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}JoueurPartie index{% endblock %}
+
+{% block body %}
+    <h1>JoueurPartie index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Role</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for joueur_partie in joueur_parties %}
+            <tr>
+                <td>{{ joueur_partie.id }}</td>
+                <td>{{ joueur_partie.role }}</td>
+                <td>
+                    <a href="{{ path('app_joueur_partie_show', {'id': joueur_partie.id}) }}">show</a>
+                    <a href="{{ path('app_joueur_partie_edit', {'id': joueur_partie.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_joueur_partie_new') }}">Create new</a>
+{% endblock %}

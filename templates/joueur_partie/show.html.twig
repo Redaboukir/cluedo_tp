@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}JoueurPartie{% endblock %}
+
+{% block body %}
+    <h1>JoueurPartie</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ joueur_partie.id }}</td>
+            </tr>
+            <tr>
+                <th>Role</th>
+                <td>{{ joueur_partie.role }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_joueur_partie_index') }}">back to list</a>
+
+    <a href="{{ path('app_joueur_partie_edit', {'id': joueur_partie.id}) }}">edit</a>
+
+    {{ include('joueur_partie/_delete_form.html.twig') }}
+{% endblock %}

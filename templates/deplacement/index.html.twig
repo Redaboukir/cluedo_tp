@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Deplacement index{% endblock %}
+
+{% block body %}
+    <h1>Deplacement index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Date</th>
+                <th>Heure_arrivee</th>
+                <th>Heure_depart</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for deplacement in deplacements %}
+            <tr>
+                <td>{{ deplacement.id }}</td>
+                <td>{{ deplacement.date ? deplacement.date|date('Y-m-d') : '' }}</td>
+                <td>{{ deplacement.heureArrivee ? deplacement.heureArrivee|date('H:i:s') : '' }}</td>
+                <td>{{ deplacement.heureDepart ? deplacement.heureDepart|date('H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_deplacement_show', {'id': deplacement.id}) }}">show</a>
+                    <a href="{{ path('app_deplacement_edit', {'id': deplacement.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_deplacement_new') }}">Create new</a>
+{% endblock %}

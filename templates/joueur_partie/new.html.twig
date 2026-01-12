@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New JoueurPartie{% endblock %}
+
+{% block body %}
+    <h1>Create new JoueurPartie</h1>
+
+    {{ include('joueur_partie/_form.html.twig') }}
+
+    <a href="{{ path('app_joueur_partie_index') }}">back to list</a>
+{% endblock %}
